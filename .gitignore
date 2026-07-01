@@ -1,0 +1,22 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+web/.env.local
+
+# python
+__pycache__/
+*.pyc
+
+# node / next
+node_modules/
+web/node_modules/
+web/.next/
+web/out/
+
+# runtime state + capture artifacts
+state/status.json
+capture/frames/
+capture/*.log
+.ledger.jsonl
+.audit.jsonl

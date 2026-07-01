@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #0A0E0D;
+  color: #E6EDE9;
+}
+
+* {
+  box-sizing: border-box;
+}
