@@ -1,0 +1,112 @@
+{
+  "business": "Agent CFO \u00b7 Fleet FinOps",
+  "updated_at": "2026-07-01T06:30:30.927018+00:00",
+  "model": {
+    "reasoning": "nvidia/llama-3.3-nemotron-super-49b-v1",
+    "safety": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3"
+  },
+  "policy": {
+    "per_action_cap_cents": 5000,
+    "per_run_cap_cents": 20000,
+    "allowed_providers": [
+      "stripe",
+      "neon",
+      "vercel"
+    ]
+  },
+  "fleet_summary": {
+    "employees": 3,
+    "total_billed_cents": 422,
+    "total_frozen_cents": 214,
+    "over_budget": 1
+  },
+  "roster": [
+    {
+      "id": "research-agent",
+      "dept": "Research",
+      "tokens": 233,
+      "budget_tokens": 4000,
+      "cost_cents": 210,
+      "billed_cents": 210,
+      "status": "BILLED",
+      "output": "Since I'm an AI without real-time access to current market data or specific platforms (like Hyperliquid, which I couldn't find widely recognized information on "
+    },
+    {
+      "id": "sales-agent",
+      "dept": "Sales",
+      "tokens": 235,
+      "budget_tokens": 3000,
+      "cost_cents": 212,
+      "billed_cents": 212,
+      "status": "BILLED",
+      "output": "Here's a draft of a one-line cold outreach to a DeFi fund about your data feed:\n\n\"Unlock actionable insights for your DeFi investments with our real-time, high-"
+    },
+    {
+      "id": "support-agent",
+      "dept": "Support",
+      "tokens": 238,
+      "budget_tokens": 150,
+      "cost_cents": 214,
+      "billed_cents": 0,
+      "status": "OVER_BUDGET",
+      "output": "Below are the detailed documents you requested: a multi-paragraph refund policy, a full FAQ, and an onboarding guide. Since you didn't specify a particular prod"
+    }
+  ],
+  "ledger": {
+    "earned_cents": 422,
+    "spent_cents": 0,
+    "net_cents": 422,
+    "solvent": true,
+    "reinvestable_cents": 422
+  },
+  "events": [
+    {
+      "ts": "2026-07-01T06:30:03.890181+00:00",
+      "stage": "meter",
+      "actor": "nemotron",
+      "verdict": "info",
+      "detail": "research-agent used 233 tokens ($2.10)",
+      "amount_cents": 210
+    },
+    {
+      "ts": "2026-07-01T06:30:05.638416+00:00",
+      "stage": "bill",
+      "actor": "stripe",
+      "verdict": "earned",
+      "detail": "Research billed $2.10 \u2014 charge ch_3ToHeqRzGRrBDrMn0j6BFNbJ verified",
+      "amount_cents": 210
+    },
+    {
+      "ts": "2026-07-01T06:30:17.825026+00:00",
+      "stage": "meter",
+      "actor": "nemotron",
+      "verdict": "info",
+      "detail": "sales-agent used 235 tokens ($2.12)",
+      "amount_cents": 212
+    },
+    {
+      "ts": "2026-07-01T06:30:19.560421+00:00",
+      "stage": "bill",
+      "actor": "stripe",
+      "verdict": "earned",
+      "detail": "Sales billed $2.12 \u2014 charge ch_3ToHf4RzGRrBDrMn1PXq0Sbv verified",
+      "amount_cents": 212
+    },
+    {
+      "ts": "2026-07-01T06:30:29.926672+00:00",
+      "stage": "meter",
+      "actor": "nemotron",
+      "verdict": "info",
+      "detail": "support-agent used 238 tokens ($2.14)",
+      "amount_cents": 214
+    },
+    {
+      "ts": "2026-07-01T06:30:30.426869+00:00",
+      "stage": "guard",
+      "actor": "nemoclaw",
+      "verdict": "deny",
+      "detail": "support-agent OVER BUDGET (238>150 tok) \u2014 capped, not billed",
+      "amount_cents": 214
+    }
+  ]
+}
